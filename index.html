@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Chess (Local • Friend • Computer)</title>
+
+  <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/@chrisoakman/chessboardjs@1.0.0/dist/chessboard-1.0.0.min.css">
+  <link rel="stylesheet" href="./styles.css" />
+
+  <!-- Scripts (defer = safe order + DOM ready) -->
+  <script defer src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/peerjs@1.5.2/dist/peerjs.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/@chrisoakman/chessboardjs@1.0.0/dist/chessboard-1.0.0.min.js"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/stockfish@16.0.0/src/stockfish-nnue-16-single.js"></script>
+  <script defer src="./app.js"></script>
+</head>
+
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">♟</div>
+      <div>
+        <div class="title">Chess</div>
+        <div class="subtitle">Local • Friend • Computer</div>
+      </div>
+    </div>
+
+    <div class="controls">
+      <label class="field">
+        <span>Mode</span>
+        <select id="mode">
+          <option value="local">Play local</option>
+          <option value="friend">Play with a friend</option>
+          <option value="computer">Play with computer</option>
+        </select>
+      </label>
+
+      <label class="field" id="difficultyWrap">
+        <span>Computer</span>
+        <select id="difficulty">
+          <option value="easy">Easy</option>
+          <option value="medium" selected>Medium</option>
+          <option value="hard">Hard</option>
+        </select>
+      </label>
+
+      <button id="newGame" class="btn primary" type="button">New game</button>
+      <button id="flip" class="btn" type="button">Flip</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="boardPane">
+      <div id="board" class="board"></div>
+
+      <div class="statusBar">
+        <div id="status" class="status">Loading…</div>
+        <div class="mini">
+          <button id="copyPgn" class="btn small" type="button">Copy PGN</button>
+          <button id="copyFen" class="btn small" type="button">Copy FEN</button>
+        </div>
+      </div>
+
+      <div class="panels">
+        <div class="panel">
+          <div class="panelTitle">Moves (PGN)</div>
+          <pre id="pgn" class="mono"></pre>
+        </div>
+        <div class="panel">
+          <div class="panelTitle">Position (FEN)</div>
+          <pre id="fen" class="mono"></pre>
+        </div>
+      </div>
+    </section>
+
+    <aside class="sidePane">
+      <div class="card">
+        <div class="cardTitle">Play with a friend</div>
+
+        <div class="grid2">
+          <button id="createRoom" class="btn primary" type="button">Create room</button>
+          <button id="endRoom" class="btn danger" type="button" disabled>End</button>
+        </div>
+
+        <div class="field">
+          <span>Your room code</span>
+          <div class="row">
+            <input id="roomCode" type="text" readonly placeholder="(create a room)"/>
+            <button id="copyRoom" class="btn" type="button">Copy</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <span>Join room</span>
+          <div class="row">
+            <input id="joinCode" type="text" placeholder="Paste code…"/>
+            <button id="joinRoom" class="btn" type="button">Join</button>
+          </div>
+        </div>
+
+        <div class="hint">Host is <b>White</b>, guest is <b>Black</b>.</div>
+      </div>
+
+      <div class="card">
+        <div class="cardTitle">Diagnostics</div>
+        <pre id="diag" class="diag mono">Waiting for app.js…</pre>
+      </div>
+    </aside>
+  </main>
+</body>
+</html>
